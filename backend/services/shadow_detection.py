@@ -2,9 +2,7 @@ import cv2
 import numpy as np
 import torch
 from torch.nn import functional as F
-
 from backend.services.preprocessing import preprocess_rgb
-
 
 @torch.no_grad()
 def predict_prob(model, image_rgb, size, flip_tta=False):
@@ -18,7 +16,6 @@ def predict_prob(model, image_rgb, size, flip_tta=False):
             prob = 0.5 * (prob + torch.sigmoid(flipped).flip(-1))
     prob = F.interpolate(prob, image_rgb.shape[:2], mode="bilinear", align_corners=False)
     return prob[0, 0].cpu().numpy()
-
 
 def guided_refine(image_rgb, prob, radius=8, eps=1e-3):
     """Perhalus peta probabilitas memakai kontras lokal pada gambar grayscale."""
@@ -36,7 +33,6 @@ def guided_refine(image_rgb, prob, radius=8, eps=1e-3):
     slope = covariance / (variance + eps)
     intercept = mean_prob - slope * mean_guide
     return np.clip(local_mean(slope) * guide + local_mean(intercept), 0, 1)
-
 
 def binary_mask(prob, threshold=0.5):
     """Beri nilai 1 untuk piksel bayangan dan 0 untuk piksel referensi."""

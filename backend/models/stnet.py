@@ -3,10 +3,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-
 def up(x, size):
     return F.interpolate(x, size=size, mode="bilinear", align_corners=False)
-
 
 class ConvBNReLU(nn.Sequential):
     def __init__(self, cin, cout, k=3, d=1):
@@ -15,7 +13,6 @@ class ConvBNReLU(nn.Sequential):
             nn.BatchNorm2d(cout),
             nn.ReLU(inplace=True),
         )
-
 
 class CaEBlock(nn.Module):
     def __init__(self, dim, rates=(1, 3, 5), depthwise=True):
@@ -34,7 +31,6 @@ class CaEBlock(nn.Module):
         channels_first = x.permute(0, 3, 1, 2).contiguous()
         features = torch.cat([branch(channels_first) for branch in self.branches], 1)
         return x + self.act(self.fuse(features)).permute(0, 2, 3, 1)
-
 
 class SwinCaEEncoder(nn.Module):
     def __init__(self, name, img_size, window_size, pretrained, use_cae):
@@ -66,7 +62,6 @@ class SwinCaEEncoder(nn.Module):
             features.append(x.permute(0, 3, 1, 2).contiguous())
         return features
 
-
 class PPM(nn.Module):
     def __init__(self, cin, cout, bins=(1, 2, 3, 6)):
         super().__init__()
@@ -86,7 +81,6 @@ class PPM(nn.Module):
         features = [x] + [up(stage(x), x.shape[-2:]) for stage in self.stages]
         return self.bottleneck(torch.cat(features, dim=1))
 
-
 class EdgeBranch(nn.Module):
     def __init__(self, c1, c4, d):
         super().__init__()
@@ -100,7 +94,6 @@ class EdgeBranch(nn.Module):
         high = up(self.high(f4), low.shape[-2:])
         feature = self.fuse(low + high)
         return feature, self.head(feature)
-
 
 class IntermediateBranch(nn.Module):
     def __init__(self, c2, c3, c4, d):
@@ -125,7 +118,6 @@ class IntermediateBranch(nn.Module):
         feature = self.struct(torch.cat([feature, edge_feat], dim=1))
         return feature, self.head(feature)
 
-
 class MainBranch(nn.Module):
     def __init__(self, c4, d):
         super().__init__()
@@ -138,7 +130,6 @@ class MainBranch(nn.Module):
         feature = up(self.lat(self.ppm(f4)), edge_feat.shape[-2:])
         feature = self.struct(torch.cat([feature, edge_feat], dim=1))
         return feature, self.head(feature)
-
 
 class STNet(nn.Module):
     def __init__(self, backbone="swin_tiny_patch4_window7_224", img_size=416,

@@ -5,7 +5,6 @@ import cv2
 import numpy as np
 from PIL import Image
 
-
 def decode_upload(data):
     """Periksa format dan ukuran gambar sebelum OpenCV membaca pikselnya."""
     try:
@@ -24,7 +23,6 @@ def decode_upload(data):
     if image_bgr is None:
         raise ValueError("Cannot decode this image.")
     return image_bgr
-
 
 def png_data_url(image):
     success, encoded = cv2.imencode(".png", image)

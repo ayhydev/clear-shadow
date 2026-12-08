@@ -1,13 +1,9 @@
 from functools import cache
 from pathlib import Path
-
 import torch
-
 from backend.models.stnet import STNet
 
-
 CHECKPOINT = Path(__file__).resolve().parents[2] / "weights" / "stnet_final.pth"
-
 
 @cache
 def load_model_for_inference() -> tuple[STNet, int]:

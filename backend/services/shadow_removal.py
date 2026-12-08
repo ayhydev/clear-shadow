@@ -1,7 +1,6 @@
 import cv2
 import numpy as np
 
-
 def color_matching(source, reference, source_mask, reference_mask):
     """Samakan statistik kecerahan area bayangan dengan area referensi, seperti di notebook."""
     source_values = source[source_mask]
@@ -24,7 +23,6 @@ def color_matching(source, reference, source_mask, reference_mask):
     result = source.copy()
     result[source_mask] = np.clip(matched, 0, 255)
     return result
-
 
 def histogram_matching(source, reference, shadow_mask, reference_mask):
     """Cocokkan kanal warna memakai pemetaan CDF 256 tingkat dari notebook."""
@@ -49,7 +47,6 @@ def histogram_matching(source, reference, shadow_mask, reference_mask):
     result[shadow_mask] = matched_values[shadow_mask]
     result[reference_mask] = reference_values
     return result
-
 
 def remove_shadow(image_bgr, mask):
     """Koreksi piksel bayangan dengan area tanpa bayangan sebagai referensi."""

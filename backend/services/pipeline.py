@@ -3,7 +3,6 @@ import cv2
 from backend.services.shadow_detection import binary_mask, guided_refine, predict_prob
 from backend.services.shadow_removal import remove_shadow
 
-
 def process_image(image_bgr, model, size, threshold=0.1, refine=False, flip_tta=False):
     """Pakai ambang dari contoh upload notebook, lalu kembalikan gambar untuk ditampilkan."""
     image_rgb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
