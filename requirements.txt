@@ -1,4 +1,6 @@
 numpy
+Flask
+Pillow
 opencv-python-headless
 timm>=1.0.0
 torch>=2.4
