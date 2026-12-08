@@ -1,0 +1,19 @@
+main.container { max-width: 72rem; }
+form { max-width: 36rem; }
+label[for], input[type="file"], input::file-selector-button, button { cursor: pointer; }
+button:disabled, input:disabled { cursor: not-allowed; }
+.form-control, .btn { min-height: 44px; }
+:is(input, button):focus-visible { outline: 3px solid #155187; outline-offset: 3px; }
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+figcaption { margin-bottom: .5rem; font-weight: 600; }
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #ececec;
+}
