@@ -1,36 +1,62 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clear Shadow | Koreksi bayangan foto</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="/static/css/style.css">
-  <script defer src="/static/js/app.js"></script>
-</head>
-<body>
-  <main class="container py-4">
-    <header class="mb-4">
-      <h1>Clear Shadow</h1>
-      <p>Deteksi bayangan pada foto dan bandingkan hasil koreksi warnanya.</p>
-    </header>
-    <form id="upload-form">
-      <label for="image" class="form-label fw-semibold">Pilih foto</label>
-      <input id="image" name="image" class="form-control" type="file" accept="image/jpeg,image/png" aria-describedby="limits" required>
-      <p id="limits" class="form-text">JPEG atau PNG, maksimal 8 megapiksel. Batas unggahan 10 MiB.</p>
-      <button class="btn btn-dark" type="submit">Proses gambar</button>
-    </form>
-    <p id="status" role="status" class="my-3">Pilih foto untuk mulai.</p>
-    <section id="results" hidden aria-labelledby="result-title">
-      <h2 id="result-title">Hasil pemrosesan</h2>
-      <div class="comparison">
-        <figure><figcaption>Foto asli</figcaption><img id="original" alt="Foto sebelum koreksi"></figure>
-        <figure><figcaption>Mask bayangan</figcaption><img id="mask" alt="Mask dengan area bayangan berwarna putih"></figure>
-        <figure><figcaption>Hasil koreksi</figcaption><img id="result" alt="Foto hasil pemrosesan Clear Shadow"></figure>
-      </div>
-      <p>Warna putih pada mask menandai area yang terdeteksi sebagai bayangan.</p>
-    </section>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clear Shadow | Koreksi bayangan foto</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script defer src="/static/js/app.js"></script>
+  </head>
+  <body>
+    <main class="container py-4">
+      <header class="mb-4">
+        <h1>Clear Shadow</h1>
+        <p>Deteksi bayangan pada foto dan bandingkan hasil koreksi warnanya.</p>
+      </header>
+      <form id="upload-form">
+        <label for="image" class="form-label fw-semibold">Pilih foto</label>
+        <input
+          id="image"
+          name="image"
+          class="form-control"
+          type="file"
+          accept="image/jpeg,image/png"
+          aria-describedby="limits"
+          required
+        />
+        <p id="limits" class="form-text">
+          JPEG atau PNG, maksimal 8 megapiksel. Batas unggahan 10 MiB.
+        </p>
+        <button class="btn btn-dark" type="submit">Proses gambar</button>
+      </form>
+      <p id="status" role="status" class="my-3">Pilih foto untuk mulai.</p>
+      <section id="results" hidden aria-labelledby="result-title">
+        <h2 id="result-title">Hasil pemrosesan</h2>
+        <div class="comparison">
+          <figure>
+            <figcaption>Foto Asli</figcaption>
+            <img id="original" alt="Foto sebelum koreksi" />
+          </figure>
+          <figure>
+            <figcaption>Mask Bayangan</figcaption>
+            <img id="mask" alt="Mask dengan area bayangan berwarna putih" />
+          </figure>
+          <figure>
+            <figcaption>Hasil Koreksi</figcaption>
+            <img id="result" alt="Foto hasil pemrosesan Clear Shadow" />
+          </figure>
+        </div>
+        <p>
+          Warna putih pada mask menandai area yang terdeteksi sebagai bayangan.
+        </p>
+      </section>
+    </main>
+  </body>
 </html>
