@@ -19,9 +19,9 @@ env/
 !.env.example
 
 # Model Checkpoints
-# weights/*.pth
-# weights/*.pt
-# weights/*.ckpt
+weights/*.pth
+weights/*.pt
+weights/*.ckpt
 
 # Generated Images
 storage/uploads/*
