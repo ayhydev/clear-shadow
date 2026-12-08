@@ -7,7 +7,7 @@ from PIL import Image
 
 
 def decode_upload(data):
-    """Check format and dimensions before OpenCV allocates the pixel array."""
+    """Periksa format dan ukuran gambar sebelum OpenCV membaca pikselnya."""
     try:
         with Image.open(BytesIO(data)) as image:
             if image.format not in {"JPEG", "PNG"}:

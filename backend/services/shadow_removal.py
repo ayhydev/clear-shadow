@@ -3,7 +3,7 @@ import numpy as np
 
 
 def color_matching(source, reference, source_mask, reference_mask):
-    """Match source brightness statistics to the reference region, as in the notebook."""
+    """Samakan statistik kecerahan area bayangan dengan area referensi, seperti di notebook."""
     source_values = source[source_mask]
     reference_values = reference[reference_mask]
 
@@ -27,7 +27,7 @@ def color_matching(source, reference, source_mask, reference_mask):
 
 
 def histogram_matching(source, reference, shadow_mask, reference_mask):
-    """Match a chroma channel using the notebook's 256-bin CDF mapping."""
+    """Cocokkan kanal warna memakai pemetaan CDF 256 tingkat dari notebook."""
     shadow_values = source[shadow_mask]
     reference_values = reference[reference_mask]
 
@@ -52,7 +52,7 @@ def histogram_matching(source, reference, shadow_mask, reference_mask):
 
 
 def remove_shadow(image_bgr, mask):
-    """Correct shadow pixels using the non-shadow region as the reference."""
+    """Koreksi piksel bayangan dengan area tanpa bayangan sebagai referensi."""
     shadow_mask = mask != 0
     reference_mask = ~shadow_mask
 

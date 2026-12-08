@@ -7,12 +7,12 @@ IMAGENET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 
 def normalize_img(image):
-    """Normalize an RGB tensor in the 0..1 range with ImageNet statistics."""
+    """Normalisasi tensor RGB bernilai 0 sampai 1 dengan statistik ImageNet."""
     return (image - IMAGENET_MEAN.to(image)) / IMAGENET_STD.to(image)
 
 
 def preprocess_rgb(image, size):
-    """Resize an RGB image, convert it to a tensor, and normalize it."""
+    """Ubah ukuran gambar RGB, konversi ke tensor, lalu normalisasi."""
     resized = cv2.resize(image, (size, size), interpolation=cv2.INTER_LINEAR)
     tensor = torch.from_numpy(resized).permute(2, 0, 1).float().unsqueeze(0) / 255.0
     return normalize_img(tensor)

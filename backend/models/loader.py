@@ -11,7 +11,7 @@ CHECKPOINT = Path(__file__).resolve().parents[2] / "weights" / "stnet_final.pth"
 
 @cache
 def load_model_for_inference() -> tuple[STNet, int]:
-    """Load the project's trusted local checkpoint at application startup."""
+    """Muat checkpoint lokal tepercaya saat aplikasi mulai berjalan."""
     checkpoint = torch.load(CHECKPOINT, map_location="cpu", weights_only=False)
     cfg = checkpoint.get("cfg", {})
     size = cfg.get("size", 416)
